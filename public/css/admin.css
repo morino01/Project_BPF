@@ -1,0 +1,296 @@
+/*  ---------------------------------------------------
+    Tambahan khusus panel admin.
+    Dimuat SETELAH kasir.css (header, .kasir-stat, .kasir-table dipakai bersama).
+    Palet template Ogani: hijau #7fad39, teks #1c1c1c, abu #f5f5f5, garis #ebebeb, merah #dd2222.
+---------------------------------------------------------  */
+
+.admin {
+	padding: 40px 0 20px;
+}
+
+.admin__title {
+	font-size: 20px;
+	font-weight: 700;
+	color: #1c1c1c;
+	border-bottom: 1px solid #e1e1e1;
+	padding-bottom: 12px;
+	margin-bottom: 20px;
+}
+
+.admin__title a {
+	float: right;
+	font-size: 14px;
+	font-weight: 400;
+	color: #7fad39;
+}
+
+.admin .kasir-stat strong.sm {
+	font-size: 20px;
+}
+
+.admin .kasir-stat small {
+	display: block;
+	margin-top: 2px;
+	font-size: 13px;
+	color: #6f6f6f;
+}
+
+.admin-section {
+	margin-bottom: 40px;
+}
+
+/* ---------- grafik batang 7 hari ---------- */
+.admin-chart {
+	display: flex;
+	align-items: flex-end;
+	background: #f5f5f5;
+	padding: 20px 15px 15px;
+}
+
+.admin-chart__col {
+	flex: 1;
+	min-width: 0;
+	text-align: center;
+	padding: 0 4px;
+}
+
+.admin-chart__plot {
+	display: flex;
+	align-items: flex-end;
+	height: 160px;
+}
+
+.admin-chart__bar {
+	width: 100%;
+	min-height: 2px;
+	background: #7fad39;
+	-webkit-transition: all, 0.3s;
+	transition: all, 0.3s;
+}
+
+.admin-chart__col:hover .admin-chart__bar {
+	background: #6a9230;
+}
+
+.admin-chart__col.is-zero .admin-chart__bar {
+	background: #d9d9d9;
+}
+
+.admin-chart__value {
+	display: block;
+	margin-top: 8px;
+	font-size: 12px;
+	font-weight: 700;
+	color: #1c1c1c;
+	white-space: nowrap;
+}
+
+.admin-chart__label {
+	display: block;
+	font-size: 12px;
+	color: #6f6f6f;
+	line-height: 16px;
+}
+
+/* ---------- tabel ringkas ---------- */
+.admin-table {
+	width: 100%;
+}
+
+.admin-table th {
+	font-size: 14px;
+	font-weight: 700;
+	color: #1c1c1c;
+	padding: 0 8px 10px;
+	border-bottom: 1px solid #ebebeb;
+}
+
+.admin-table td {
+	padding: 10px 8px;
+	font-size: 15px;
+	color: #1c1c1c;
+	border-bottom: 1px solid #ebebeb;
+}
+
+.admin-table .num {
+	text-align: right;
+	white-space: nowrap;
+}
+
+.admin-table .empty {
+	text-align: center;
+	color: #6f6f6f;
+	padding: 25px 8px;
+}
+
+/* ---------- filter data penjualan ---------- */
+.admin-filter {
+	background: #f5f5f5;
+	padding: 20px 20px 6px;
+	margin-bottom: 20px;
+}
+
+.admin-filter label {
+	display: block;
+	margin-bottom: 6px;
+	font-size: 14px;
+	color: #1c1c1c;
+}
+
+.admin-filter input[type="date"],
+.admin-filter input[type="text"] {
+	width: 100%;
+	height: 46px;
+	border: 1px solid #ebebeb;
+	border-radius: 4px;
+	padding: 0 14px;
+	font-size: 15px;
+	color: #1c1c1c;
+	background: #ffffff;
+}
+
+.admin-filter .nice-select {
+	float: none;
+	width: 100%;
+	height: 46px;
+	line-height: 44px;
+	border-radius: 4px;
+	border: 1px solid #ebebeb;
+	background: #ffffff;
+}
+
+.admin-filter .nice-select .list {
+	width: 100%;
+}
+
+.admin-filter__field {
+	margin-bottom: 14px;
+}
+
+.admin-filter__actions {
+	margin-bottom: 14px;
+}
+
+.admin-filter__actions .site-btn {
+	cursor: pointer;
+}
+
+.admin-filter__actions a {
+	margin-left: 15px;
+	font-size: 14px;
+	color: #6f6f6f;
+	text-decoration: underline;
+}
+
+/* ---------- detail transaksi ---------- */
+.admin-info {
+	margin: 0 0 25px;
+	padding: 0;
+}
+
+.admin-info li {
+	list-style: none;
+	overflow: hidden;
+	padding: 10px 0;
+	font-size: 15px;
+	color: #6f6f6f;
+	border-bottom: 1px solid #ebebeb;
+}
+
+.admin-info li span {
+	float: right;
+	font-weight: 700;
+	color: #1c1c1c;
+}
+
+.admin-info li.grand {
+	font-size: 18px;
+	font-weight: 700;
+	color: #1c1c1c;
+}
+
+.admin-info li.grand span {
+	color: #dd2222;
+}
+
+/* ---------- Menu admin yang lebih banyak ---------- */
+.kasir-nav--tight ul li {
+	margin-left: 26px;
+}
+
+.kasir-nav--tight ul li a {
+	letter-spacing: 1px;
+}
+
+@media only screen and (max-width: 991px) {
+	.kasir-nav--tight ul li {
+		margin-left: 0;
+		margin-right: 22px;
+	}
+}
+
+/* ---------- Kelola produk ---------- */
+.admin-thumb {
+	width: 50px;
+	height: 50px;
+	object-fit: cover;
+	border-radius: 4px;
+	border: 1px solid #ebebeb;
+}
+
+.admin-preview {
+	display: block;
+	max-width: 100%;
+	max-height: 180px;
+	margin-bottom: 12px;
+	border: 1px solid #ebebeb;
+	border-radius: 4px;
+}
+
+.admin-form-box {
+	background: #f5f5f5;
+	padding: 20px 20px 10px;
+	margin-bottom: 20px;
+}
+
+.admin-form-box h6 {
+	font-size: 15px;
+	font-weight: 700;
+	color: #1c1c1c;
+	margin-bottom: 14px;
+}
+
+.admin-form-box textarea {
+	width: 100%;
+	min-height: 110px;
+	border: 1px solid #ebebeb;
+	border-radius: 4px;
+	padding: 12px 16px;
+	font-size: 16px;
+	color: #1c1c1c;
+}
+
+.admin-form-box .checkout__input__checkbox {
+	margin-bottom: 14px;
+}
+
+.admin-hint {
+	display: block;
+	margin-top: 6px;
+	font-size: 13px;
+	color: #6f6f6f;
+}
+
+.admin-linkbtn {
+	background: none;
+	border: 0;
+	padding: 0;
+	font-size: 14px;
+	color: #7fad39;
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+.admin-linkbtn.danger {
+	color: #dd2222;
+}
