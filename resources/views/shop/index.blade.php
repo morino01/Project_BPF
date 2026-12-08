@@ -89,10 +89,14 @@
                                                 <div class="product__discount__item__text">
                                                     <span>{{ $product->categories->first()?->name }}</span>
                                                     <h5><a href="{{ route('shop.show', $product) }}">{{ $product->name }}</a></h5>
-                                                    <div class="product__item__price">
-                                                        {{ $product->formatted_price }}
-                                                        <span>{{ $product->formatted_original_price }}</span>
-                                                    </div>
+                                                    @if ($product->has_pack)
+                                                        <x-unit-picker :product="$product" />
+                                                    @else
+                                                        <div class="product__item__price">
+                                                            {{ $product->formatted_price }}
+                                                            <span>{{ $product->formatted_original_price }}</span>
+                                                        </div>
+                                                    @endif
                                                 </div>
                                             </div>
                                         </div>

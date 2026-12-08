@@ -19,41 +19,60 @@ class CartController extends Controller
     public function store(Request $request, Product $product)
     {
         $quantity = max(1, min(99, (int) $request->input('quantity', 1)));
+        $unit = $this->unit($request);
+        $label = $product->name.($unit === 'pack' ? ' (pack)' : '');
 
-        if ($product->stock < 1) {
-            return back()->with('error', $product->name.' sedang habis.');
+        if (! $product->supportsUnit($unit)) {
+            return back()->with('error', $product->name.' tidak dijual per '.$unit.'.');
         }
 
-        $before = Cart::raw()[$product->id] ?? 0;
-        $now = Cart::add($product, $quantity);
+        // stok dihitung dalam pcs: 1 pack butuh pack_size pcs
+        if ($product->stock < $product->pcsPer($unit)) {
+            return back()->with('error', $label.' sedang habis.');
+        }
+
+        $before = Cart::raw()[Cart::key($product->id, $unit)] ?? 0;
+        $now = Cart::add($product, $quantity, $unit);
 
         if ($now < $before + $quantity) {
-            return back()->with('error', 'Stok '.$product->name.' hanya '.$product->stock.'. Jumlah di keranjang disesuaikan.');
+            return back()->with('error', 'Stok '.$product->name.' hanya '.$product->stock.' pcs. Jumlah di keranjang disesuaikan.');
         }
 
-        return back()->with('success', $product->name.' ditambahkan ke keranjang.');
+        return back()->with('success', $label.' ditambahkan ke keranjang.');
     }
 
     public function update(Request $request)
     {
+        // kunci input = "id_produk:satuan", mis. quantity[12:pack]
         $quantities = (array) $request->input('quantity', []);
-        $products = Product::whereIn('id', array_keys($quantities))->get()->keyBy('id');
 
-        foreach ($quantities as $id => $quantity) {
+        $ids = collect(array_keys($quantities))->map(fn ($key) => (int) explode(':', (string) $key)[0])->unique()->all();
+        $products = Product::whereIn('id', $ids)->get()->keyBy('id');
+
+        foreach ($quantities as $key => $quantity) {
+            [$id, $unit] = array_pad(explode(':', (string) $key, 2), 2, 'pcs');
             $product = $products->get((int) $id);
 
             if ($product && is_numeric($quantity)) {
-                Cart::set($product, (int) $quantity);
+                Cart::set($product, (int) $quantity, $unit);
             }
         }
 
         return redirect()->route('cart.index')->with('success', 'Keranjang diperbarui.');
     }
 
-    public function destroy(Product $product)
+    public function destroy(Request $request, Product $product)
     {
-        Cart::remove($product);
+        $unit = $this->unit($request);
 
-        return redirect()->route('cart.index')->with('success', $product->name.' dihapus dari keranjang.');
+        Cart::remove($product, $unit);
+
+        return redirect()->route('cart.index')->with('success', $product->name.($unit === 'pack' ? ' (pack)' : '').' dihapus dari keranjang.');
+    }
+
+    /** Satuan dari form (atau ?unit=pack di URL); selain "pack" dianggap pcs. */
+    private function unit(Request $request): string
+    {
+        return $request->input('unit') === 'pack' ? 'pack' : 'pcs';
     }
 }

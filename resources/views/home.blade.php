@@ -53,7 +53,11 @@
                             </div>
                             <div class="featured__item__text">
                                 <h6><a href="{{ route('shop.show', $product) }}">{{ $product->name }}</a></h6>
-                                <h5>{{ $product->formatted_price }}</h5>
+                                @if ($product->has_pack)
+                                    <x-unit-picker :product="$product" />
+                                @else
+                                    <h5>{{ $product->formatted_price }}</h5>
+                                @endif
                             </div>
                         </div>
                     </div>
