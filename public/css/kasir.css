@@ -1,0 +1,748 @@
+/*  ---------------------------------------------------
+    Tambahan khusus halaman kasir.
+    Memakai palet template Ogani: hijau #7fad39, teks #1c1c1c,
+    abu #f5f5f5, garis #ebebeb, merah #dd2222.
+---------------------------------------------------------  */
+
+/* ---------- Header kasir ---------- */
+.kasir-nav {
+	padding: 24px 0;
+	text-align: right;
+}
+
+.kasir-nav ul {
+	margin: 0;
+	padding: 0;
+}
+
+.kasir-nav ul li {
+	list-style: none;
+	display: inline-block;
+	margin-left: 40px;
+}
+
+.kasir-nav ul li a {
+	display: block;
+	font-size: 14px;
+	color: #252525;
+	text-transform: uppercase;
+	font-weight: 700;
+	letter-spacing: 2px;
+	padding: 5px 0;
+	-webkit-transition: all, 0.3s;
+	transition: all, 0.3s;
+}
+
+.kasir-nav ul li.active a,
+.kasir-nav ul li a:hover {
+	color: #7fad39;
+}
+
+.header__top__right__auth form {
+	margin: 0;
+}
+
+.kasir-logout {
+	background: none;
+	border: 0;
+	padding: 0;
+	font-size: 14px;
+	color: #1c1c1c;
+	cursor: pointer;
+}
+
+.kasir-logout i {
+	margin-right: 6px;
+}
+
+.kasir-logout:hover {
+	color: #7fad39;
+}
+
+@media only screen and (max-width: 991px) {
+	.kasir-nav {
+		text-align: left;
+		padding: 0 0 15px;
+	}
+
+	.kasir-nav ul li {
+		margin-left: 0;
+		margin-right: 25px;
+	}
+}
+
+.kasir-footer {
+	text-align: center;
+	padding: 20px 0;
+	margin-top: 40px;
+	font-size: 14px;
+	color: #6f6f6f;
+	border-top: 1px solid #ebebeb;
+}
+
+/* ---------- Halaman kasir (POS) ---------- */
+.kasir {
+	padding: 30px 0 20px;
+}
+
+.kasir__title {
+	font-size: 20px;
+	font-weight: 700;
+	color: #1c1c1c;
+	border-bottom: 1px solid #e1e1e1;
+	padding-bottom: 12px;
+	margin-bottom: 20px;
+}
+
+.kasir__search input {
+	width: 100%;
+	height: 46px;
+	border: 1px solid #ebebeb;
+	border-radius: 4px;
+	padding: 0 20px;
+	font-size: 16px;
+	color: #1c1c1c;
+}
+
+.kasir__search input::placeholder {
+	color: #b2b2b2;
+}
+
+.kasir .featured__controls {
+	text-align: left;
+	margin: 18px 0 20px;
+}
+
+.kasir .featured__controls ul {
+	margin: 0;
+	padding: 0;
+}
+
+.kasir .featured__controls ul li {
+	font-size: 15px;
+	margin-right: 18px;
+	margin-bottom: 6px;
+}
+
+/* kartu produk */
+.kasir-product {
+	position: relative;
+	background: #ffffff;
+	border: 1px solid #ebebeb;
+	border-radius: 4px;
+	margin-bottom: 15px;
+	overflow: hidden;
+	cursor: pointer;
+	-webkit-transition: all, 0.2s;
+	transition: all, 0.2s;
+}
+
+.kasir-product:hover {
+	border-color: #7fad39;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.kasir-product img {
+	display: block;
+	width: 100%;
+	height: 110px;
+	object-fit: cover;
+}
+
+.kasir-product__text {
+	padding: 10px 12px 12px;
+	text-align: center;
+}
+
+.kasir-product__text h6 {
+	font-size: 15px;
+	line-height: 20px;
+	height: 40px;
+	overflow: hidden;
+	color: #252525;
+	margin-bottom: 6px;
+}
+
+.kasir-product__text h5 {
+	font-size: 16px;
+	font-weight: 700;
+	color: #252525;
+	margin: 0;
+}
+
+.kasir-product__text h5 del {
+	font-size: 13px;
+	font-weight: 400;
+	color: #b2b2b2;
+	margin-right: 6px;
+}
+
+.kasir-product__text small {
+	font-size: 13px;
+	color: #6f6f6f;
+}
+
+.kasir-product__badge {
+	position: absolute;
+	top: 8px;
+	left: 8px;
+	z-index: 1;
+	background: #dd2222;
+	color: #ffffff;
+	font-size: 12px;
+	font-weight: 700;
+	padding: 2px 8px;
+	border-radius: 3px;
+}
+
+.kasir-product.is-out {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.kasir-product.is-out:hover {
+	border-color: #ebebeb;
+	box-shadow: none;
+}
+
+.kasir-empty {
+	display: none;
+	text-align: center;
+	color: #6f6f6f;
+	padding: 40px 0;
+}
+
+/* panel transaksi (memakai kotak .shoping__checkout milik template) */
+.shoping__checkout.kasir-order {
+	margin-top: 0;
+	padding-top: 25px;
+}
+
+@media only screen and (min-width: 992px) {
+	.shoping__checkout.kasir-order {
+		position: -webkit-sticky;
+		position: sticky;
+		top: 15px;
+	}
+}
+
+.kasir-order__empty {
+	text-align: center;
+	color: #6f6f6f;
+	padding: 20px 0 30px;
+}
+
+.kasir-order table {
+	width: 100%;
+	margin-bottom: 20px;
+}
+
+.kasir-order table thead th {
+	font-size: 14px;
+	font-weight: 700;
+	color: #1c1c1c;
+	padding-bottom: 10px;
+	border-bottom: 1px solid #ebebeb;
+}
+
+.kasir-order table tbody td {
+	padding: 10px 4px;
+	font-size: 14px;
+	color: #1c1c1c;
+	border-bottom: 1px solid #ebebeb;
+	vertical-align: middle;
+}
+
+.kasir-order table tbody td.name small {
+	display: block;
+	color: #6f6f6f;
+}
+
+.kasir-order table tbody td.sub {
+	font-weight: 700;
+	text-align: right;
+	white-space: nowrap;
+}
+
+.kasir-order table tbody td.rm {
+	text-align: right;
+}
+
+.kasir-order table tbody td.rm span {
+	font-size: 20px;
+	color: #b2b2b2;
+	cursor: pointer;
+}
+
+.kasir-order table tbody td.rm span:hover {
+	color: #dd2222;
+}
+
+.kasir-order .pro-qty {
+	width: 104px;
+	height: 34px;
+	margin: 0;
+	background: #ffffff;
+	border: 1px solid #ebebeb;
+}
+
+.kasir-order .pro-qty input {
+	width: 44px;
+	font-size: 14px;
+	color: #1c1c1c;
+	background: #ffffff;
+}
+
+.kasir-order .pro-qty .qtybtn {
+	width: 30px;
+	line-height: 32px;
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+.kasir-methods {
+	display: flex;
+	margin-bottom: 18px;
+}
+
+.kasir-methods label {
+	position: relative;
+	flex: 1;
+	margin: 0 8px 0 0;
+	cursor: pointer;
+}
+
+.kasir-methods label:last-child {
+	margin-right: 0;
+}
+
+.kasir-methods input {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.kasir-methods span {
+	display: block;
+	padding: 10px 6px;
+	text-align: center;
+	font-size: 14px;
+	font-weight: 700;
+	color: #6f6f6f;
+	background: #ffffff;
+	border: 1px solid #ebebeb;
+	border-radius: 4px;
+}
+
+.kasir-methods input:checked + span {
+	color: #ffffff;
+	background: #7fad39;
+	border-color: #7fad39;
+}
+
+.kasir-order .checkout__input {
+	margin-bottom: 14px;
+}
+
+.kasir-order .checkout__input p {
+	margin-bottom: 8px;
+}
+
+.kasir-order .checkout__input input {
+	color: #1c1c1c;
+}
+
+.kasir-exact {
+	display: inline-block;
+	margin-top: 8px;
+	font-size: 13px;
+	color: #7fad39;
+	background: none;
+	border: 0;
+	padding: 0;
+	cursor: pointer;
+	text-decoration: underline;
+}
+
+.kasir-error {
+	display: none;
+	margin-bottom: 12px;
+	font-size: 14px;
+	color: #dd2222;
+}
+
+.shoping__checkout.kasir-order .primary-btn {
+	width: 100%;
+	border: 0;
+	cursor: pointer;
+}
+
+.shoping__checkout.kasir-order .primary-btn:disabled {
+	opacity: 0.6;
+	cursor: wait;
+}
+
+.shoping__checkout.kasir-order .primary-btn.cart-btn {
+	margin-top: 10px;
+	background: #ffffff;
+}
+
+/* ---------- Struk ---------- */
+.kasir-receipt {
+	background: #ffffff;
+	border: 1px solid #ebebeb;
+	padding: 30px;
+	margin-bottom: 30px;
+}
+
+.kasir-receipt__head {
+	text-align: center;
+	padding-bottom: 15px;
+	margin-bottom: 15px;
+	border-bottom: 1px dashed #b2b2b2;
+}
+
+.kasir-receipt__head img {
+	max-height: 40px;
+	margin-bottom: 10px;
+}
+
+.kasir-receipt__head p {
+	margin: 0;
+	font-size: 14px;
+	color: #6f6f6f;
+}
+
+.kasir-receipt table {
+	width: 100%;
+	margin-bottom: 15px;
+}
+
+.kasir-receipt table td {
+	padding: 6px 0;
+	font-size: 15px;
+	color: #1c1c1c;
+	vertical-align: top;
+}
+
+.kasir-receipt table td small {
+	display: block;
+	color: #6f6f6f;
+}
+
+.kasir-receipt table td.sub {
+	text-align: right;
+	white-space: nowrap;
+	font-weight: 700;
+}
+
+.kasir-receipt__sum {
+	margin: 0;
+	padding: 15px 0 0;
+	border-top: 1px dashed #b2b2b2;
+}
+
+.kasir-receipt__sum li {
+	list-style: none;
+	overflow: hidden;
+	font-size: 15px;
+	color: #1c1c1c;
+	padding: 3px 0;
+}
+
+.kasir-receipt__sum li span {
+	float: right;
+	font-weight: 700;
+}
+
+.kasir-receipt__sum li.grand {
+	font-size: 18px;
+	font-weight: 700;
+}
+
+.kasir-receipt__sum li.grand span {
+	color: #dd2222;
+}
+
+.kasir-receipt__thanks {
+	text-align: center;
+	margin: 20px 0 0;
+	font-size: 14px;
+	color: #6f6f6f;
+}
+
+.kasir-actions {
+	text-align: center;
+}
+
+.kasir-actions .primary-btn {
+	margin: 0 5px 10px;
+}
+
+/* ---------- Riwayat ---------- */
+.kasir-stat {
+	background: #f5f5f5;
+	padding: 20px 25px;
+	margin-bottom: 20px;
+}
+
+.kasir-stat span {
+	display: block;
+	font-size: 14px;
+	color: #6f6f6f;
+}
+
+.kasir-stat strong {
+	font-size: 26px;
+	font-weight: 700;
+	color: #7fad39;
+}
+
+.shoping__cart__table.kasir-table {
+	overflow-x: auto;
+}
+
+.shoping__cart__table.kasir-table table thead th {
+	font-size: 16px;
+	padding: 0 8px 14px;
+}
+
+.shoping__cart__table.kasir-table table tbody tr td {
+	padding: 14px 8px;
+	font-size: 15px;
+	color: #1c1c1c;
+}
+
+.shoping__cart__table.kasir-table table tbody tr td.total {
+	font-weight: 700;
+}
+
+/* ---------- Cetak: hanya struk yang keluar ---------- */
+@media print {
+	#preloder,
+	.header,
+	.kasir-footer,
+	.breadcrumb-section,
+	.kasir-noprint {
+		display: none !important;
+	}
+
+	.kasir-receipt {
+		border: 0;
+		padding: 0;
+	}
+}
+
+/* ---------- Stok (dipakai halaman admin & kasir) ---------- */
+.stock-badge {
+	display: inline-block;
+	padding: 2px 10px;
+	font-size: 12px;
+	font-weight: 700;
+	color: #ffffff;
+	background: #7fad39;
+	border-radius: 3px;
+}
+
+.stock-badge.low {
+	background: #f0a30a;
+}
+
+.stock-badge.out {
+	background: #dd2222;
+}
+
+.stock-badge.off {
+	background: #b2b2b2;
+}
+
+.stock-badge.initial {
+	background: #6f6f6f;
+}
+
+.stock-filter {
+	margin-bottom: 20px;
+}
+
+.stock-filter a {
+	margin-right: 18px;
+	font-size: 15px;
+	color: #1c1c1c;
+}
+
+.stock-filter a.active {
+	color: #7fad39;
+	font-weight: 700;
+}
+
+.stock-search {
+	display: flex;
+	margin-bottom: 15px;
+}
+
+.stock-search input {
+	flex: 1;
+	min-width: 0;
+	height: 46px;
+	border: 1px solid #ebebeb;
+	border-right: 0;
+	border-radius: 4px 0 0 4px;
+	padding: 0 16px;
+	font-size: 15px;
+	color: #1c1c1c;
+}
+
+.stock-search button {
+	border-radius: 0 4px 4px 0;
+	cursor: pointer;
+}
+
+.stock-btn {
+	display: inline-block;
+	padding: 6px 14px;
+	font-size: 13px;
+	font-weight: 700;
+	color: #ffffff;
+	background: #7fad39;
+	border: 0;
+	border-radius: 3px;
+	cursor: pointer;
+}
+
+.stock-btn.gray {
+	color: #6f6f6f;
+	background: #f5f5f5;
+}
+
+.modal-content .checkout__input p {
+	margin-bottom: 8px;
+}
+
+.modal-content .checkout__input input {
+	color: #1c1c1c;
+}
+
+/* ---------- Tombol "+ Pack" di kartu produk kasir ---------- */
+.kasir-product__text h5 small {
+	font-size: 12px;
+	font-weight: 400;
+	color: #6f6f6f;
+}
+
+.kasir-product__pack {
+	display: block;
+	width: 100%;
+	margin-top: 8px;
+	padding: 6px 4px;
+	font-size: 13px;
+	font-weight: 700;
+	color: #7fad39;
+	background: #ffffff;
+	border: 1px solid #7fad39;
+	border-radius: 3px;
+	cursor: pointer;
+}
+
+.kasir-product__pack:hover:not(:disabled) {
+	color: #ffffff;
+	background: #7fad39;
+}
+
+.kasir-product__pack:disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+
+/* ---------- Lencana pesanan masuk di menu kasir ---------- */
+.order-badge {
+	display: inline-block;
+	min-width: 20px;
+	margin-left: 4px;
+	padding: 0 6px;
+	font-size: 12px;
+	line-height: 20px;
+	letter-spacing: 0;
+	text-align: center;
+	color: #ffffff;
+	background: #dd2222;
+	border-radius: 10px;
+}
+
+/* ---------- Menu bertingkat (admin) & dropdown bergaya template ---------- */
+.kasir-nav ul li.has-sub {
+	position: relative;
+}
+
+.kasir-nav ul li.has-sub > a:after {
+	content: " \25BE";
+	font-size: 11px;
+}
+
+.kasir-nav ul li.has-sub > ul {
+	display: none;
+	position: absolute;
+	top: 100%;
+	left: 0;
+	z-index: 50;
+	min-width: 210px;
+	padding: 8px 0;
+	text-align: left;
+	background: #ffffff;
+	border: 1px solid #ebebeb;
+	border-top: 2px solid #7fad39;
+	box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.kasir-nav ul li.has-sub:hover > ul,
+.kasir-nav ul li.has-sub:focus-within > ul {
+	display: block;
+}
+
+.kasir-nav ul li.has-sub > ul li {
+	display: block;
+	margin: 0;
+}
+
+.kasir-nav ul li.has-sub > ul li a {
+	padding: 8px 18px;
+	font-size: 13px;
+	letter-spacing: 1px;
+	color: #252525;
+	white-space: nowrap;
+}
+
+.kasir-nav ul li.has-sub > ul li a:hover,
+.kasir-nav ul li.has-sub > ul li.active a {
+	color: #7fad39;
+}
+
+@media only screen and (max-width: 991px) {
+	.kasir-nav ul li.has-sub {
+		display: block;
+	}
+
+	.kasir-nav ul li.has-sub > ul {
+		display: block;
+		position: static;
+		min-width: 0;
+		padding: 0 0 0 14px;
+		background: none;
+		border: 0;
+		box-shadow: none;
+	}
+}
+
+/* ---------- Select bergaya template (hasil nice-select) di form ---------- */
+.nice-select.form-nice {
+	float: none;
+	width: 100%;
+	height: 46px;
+	line-height: 44px;
+	border: 1px solid #ebebeb;
+	border-radius: 4px;
+	background: #ffffff;
+}
+
+.nice-select.form-nice .list {
+	width: 100%;
+}
