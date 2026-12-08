@@ -56,6 +56,7 @@
 
                         <form method="POST" action="{{ route('cart.add', $product) }}">
                             @csrf
+                            <x-unit-picker :product="$product" :field="true" />
                             <div class="product__details__quantity">
                                 <div class="quantity">
                                     <div class="pro-qty">
@@ -72,11 +73,11 @@
                         </form>
 
                         <ul>
-                            <li><b>Availability</b> <span>{{ $product->stock > 0 ? 'In Stock ('.$product->stock.')' : 'Out of Stock' }}</span></li>
+                            <li><b>Availability</b> <span>{{ $product->stock > 0 ? 'In Stock ('.$product->stock.' pcs)' : 'Out of Stock' }}</span></li>
                             <li><b>Category</b>
                                 <span>{{ $product->categories->pluck('name')->implode(', ') ?: '-' }}</span>
                             </li>
-                            <li><b>Weight</b> <span>{{ $product->formatted_weight }}</span></li>
+                            <li><b>Unit</b> <span>Pcs{{ $product->has_pack ? ' / Pack (isi '.$product->pack_size.' pcs)' : '' }}</span></li>
                             <li><b>Share on</b>
                                 <div class="share">
                                     <a href="#"><i class="fa fa-facebook"></i></a>

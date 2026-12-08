@@ -39,18 +39,19 @@
                                                 <td class="shoping__cart__item">
                                                     <img src="{{ $product->image_url }}" alt="{{ $product->name }}">
                                                     <h5><a href="{{ route('shop.show', $product) }}">{{ $product->name }}</a></h5>
+                                                    <small style="display:block;color:#6f6f6f">{{ $product->unitLabel($line['unit']) }}</small>
                                                 </td>
-                                                <td class="shoping__cart__price">{{ $product->formatted_price }}</td>
+                                                <td class="shoping__cart__price">{{ \App\Models\Product::rupiah($line['unit_price']) }}</td>
                                                 <td class="shoping__cart__quantity">
                                                     <div class="quantity">
                                                         <div class="pro-qty">
-                                                            <input type="text" name="quantity[{{ $product->id }}]" value="{{ $line['quantity'] }}">
+                                                            <input type="text" name="quantity[{{ $line['key'] }}]" value="{{ $line['quantity'] }}">
                                                         </div>
                                                     </div>
                                                 </td>
                                                 <td class="shoping__cart__total">{{ \App\Models\Product::rupiah($line['subtotal']) }}</td>
                                                 <td class="shoping__cart__item__close">
-                                                    <span class="icon_close js-post" data-url="{{ route('cart.remove', $product) }}" title="Hapus"></span>
+                                                    <span class="icon_close js-post" data-url="{{ route('cart.remove', $product) }}?unit={{ $line['unit'] }}" title="Hapus"></span>
                                                 </td>
                                             </tr>
                                         @endforeach
@@ -79,7 +80,7 @@
                                 <li>Subtotal <span>{{ \App\Models\Product::rupiah($total) }}</span></li>
                                 <li>Total <span>{{ \App\Models\Product::rupiah($total) }}</span></li>
                             </ul>
-                            <a href="#" class="primary-btn">PROCEED TO CHECKOUT</a>
+                            <a href="{{ route('checkout.create') }}" class="primary-btn">PROCEED TO CHECKOUT</a>
                         </div>
                     </div>
                 </div>

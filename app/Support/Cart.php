@@ -6,17 +6,31 @@ use App\Models\Product;
 use Illuminate\Support\Collection;
 
 /**
- * Keranjang belanja berbasis session: [product_id => quantity].
+ * Keranjang belanja berbasis session: ["id_produk:satuan" => jumlah], mis. ["12:pcs" => 2, "12:pack" => 1].
+ * Satuan = pcs atau pack. Stok dihitung dalam pcs (1 pack = pack_size pcs).
  * Tidak perlu login, dan tidak butuh tabel baru.
  */
 class Cart
 {
     private const KEY = 'cart';
 
-    /** @return array<int,int> */
+    public static function key(int $productId, string $unit): string
+    {
+        return $productId.':'.$unit;
+    }
+
+    /** @return array<string,int> */
     public static function raw(): array
     {
-        return session(self::KEY, []);
+        $cart = [];
+
+        foreach (session(self::KEY, []) as $key => $quantity) {
+            // format lama [id_produk => jumlah] dianggap satuan pcs
+            $normalized = str_contains((string) $key, ':') ? (string) $key : $key.':pcs';
+            $cart[$normalized] = ($cart[$normalized] ?? 0) + (int) $quantity;
+        }
+
+        return $cart;
     }
 
     /** Jumlah total barang (semua quantity dijumlahkan). */
@@ -25,48 +39,76 @@ class Cart
         return (int) array_sum(self::raw());
     }
 
-    /** Tambah barang; jumlah dibatasi stok. Mengembalikan jumlah akhir di keranjang. */
-    public static function add(Product $product, int $quantity = 1): int
+    /** Tambah barang; jumlah dibatasi stok. Mengembalikan jumlah akhir baris tsb di keranjang. */
+    public static function add(Product $product, int $quantity = 1, string $unit = 'pcs'): int
     {
+        if (! $product->supportsUnit($unit)) {
+            return 0;
+        }
+
         $cart = self::raw();
-        $new = min(($cart[$product->id] ?? 0) + $quantity, $product->stock);
+        $key = self::key($product->id, $unit);
+        $new = min(($cart[$key] ?? 0) + $quantity, self::maxQuantity($product, $unit, $cart));
 
         if ($new < 1) {
             return 0;
         }
 
-        $cart[$product->id] = $new;
+        $cart[$key] = $new;
         session([self::KEY => $cart]);
 
         return $new;
     }
 
     /** Ubah jumlah (kurang dari 1 = hapus); dibatasi stok. */
-    public static function set(Product $product, int $quantity): void
+    public static function set(Product $product, int $quantity, string $unit = 'pcs'): void
     {
+        if (! $product->supportsUnit($unit)) {
+            return;
+        }
+
         $cart = self::raw();
-        $quantity = min($quantity, $product->stock);
+        $key = self::key($product->id, $unit);
+        $quantity = min($quantity, self::maxQuantity($product, $unit, $cart));
 
         if ($quantity < 1) {
-            unset($cart[$product->id]);
+            unset($cart[$key]);
         } else {
-            $cart[$product->id] = $quantity;
+            $cart[$key] = $quantity;
         }
 
         session([self::KEY => $cart]);
     }
 
-    public static function remove(Product $product): void
+    public static function remove(Product $product, string $unit = 'pcs'): void
     {
         $cart = self::raw();
-        unset($cart[$product->id]);
+        unset($cart[self::key($product->id, $unit)]);
         session([self::KEY => $cart]);
+    }
+
+    /** Kosongkan keranjang (dipakai setelah checkout berhasil). */
+    public static function clear(): void
+    {
+        session()->forget(self::KEY);
+    }
+
+    /**
+     * Jumlah maksimum satuan ini: stok (pcs) dikurangi pcs yang sudah dipakai baris satuan LAIN
+     * milik produk yang sama, lalu dibagi isi per satuan.
+     */
+    private static function maxQuantity(Product $product, string $unit, array $cart): int
+    {
+        $other = $unit === 'pack' ? 'pcs' : 'pack';
+        $usedByOther = ($cart[self::key($product->id, $other)] ?? 0) * $product->pcsPer($other);
+
+        return intdiv(max(0, (int) $product->stock - $usedByOther), $product->pcsPer($unit));
     }
 
     /**
      * Isi keranjang beserta datanya dari database.
      *
-     * @return Collection<int, array{product: Product, quantity: int, subtotal: int}>
+     * @return Collection<int, array{key: string, product: Product, unit: string, quantity: int, unit_price: int, subtotal: int}>
      */
     public static function lines(): Collection
     {
@@ -76,19 +118,39 @@ class Cart
             return collect();
         }
 
-        $products = Product::whereIn('id', array_keys($cart))->get()->keyBy('id');
+        $ids = collect(array_keys($cart))->map(fn ($key) => (int) explode(':', (string) $key)[0])->unique()->all();
+        $products = Product::whereIn('id', $ids)->get()->keyBy('id');
 
-        // buang produk yang sudah dihapus dari database
-        $valid = array_intersect_key($cart, $products->all());
+        $lines = [];
+        $valid = [];
+
+        foreach ($cart as $key => $quantity) {
+            [$id, $unit] = explode(':', (string) $key);
+            $product = $products->get((int) $id);
+
+            // buang produk yang sudah tidak ada/nonaktif, atau satuan pack yang sudah dihapus admin
+            if (! $product || ! $product->supportsUnit($unit)) {
+                continue;
+            }
+
+            $valid[$key] = $quantity;
+            $price = $product->unitPrice($unit);
+
+            $lines[] = [
+                'key'        => (string) $key,
+                'product'    => $product,
+                'unit'       => $unit,
+                'quantity'   => $quantity,
+                'unit_price' => $price,
+                'subtotal'   => $price * $quantity,
+            ];
+        }
+
         if (count($valid) !== count($cart)) {
             session([self::KEY => $valid]);
         }
 
-        return collect($valid)->map(fn ($quantity, $id) => [
-            'product'  => $products[$id],
-            'quantity' => $quantity,
-            'subtotal' => $products[$id]->final_price * $quantity,
-        ])->values();
+        return collect($lines);
     }
 
     public static function total(): int
