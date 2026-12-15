@@ -1,0 +1,45 @@
+# Dependensi & build
+/vendor
+/node_modules
+/public/build
+/public/hot
+/public/storage
+/public/fonts-manifest.dev.json
+
+# Environment & rahasia (JANGAN di-commit)
+.env
+.env.backup
+.env.production
+/auth.json
+/storage/*.key
+
+# Database lokal
+*.sqlite
+*.sqlite3
+
+# Cache, log, hasil test
+*.log
+.phpunit.result.cache
+/.phpunit.cache
+/storage/pail
+
+# Editor & sistem operasi
+/.idea
+/.vscode
+/.cursor/
+/.zed
+/.nova
+/.codex
+/.claude
+.phpactor.json
+.DS_Store
+Thumbs.db
+
+# Catatan asisten AI (tidak perlu masuk repo)
+/CLAUDE.md
+/AGENTS.md
+
+# Lain-lain
+_ide_helper.php
+Homestead.json
+Homestead.yaml

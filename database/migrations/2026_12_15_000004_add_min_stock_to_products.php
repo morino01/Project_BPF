@@ -1,0 +1,23 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        // Batas stok minimum per produk (dalam pcs). Produk lama otomatis memakai 10, sama seperti aturan sebelumnya.
+        Schema::table('products', function (Blueprint $table) {
+            $table->unsignedInteger('min_stock')->default(10)->after('stock');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::table('products', function (Blueprint $table) {
+            $table->dropColumn('min_stock');
+        });
+    }
+};
