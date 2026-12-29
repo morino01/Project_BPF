@@ -24,7 +24,7 @@
                     </div>
                 </div>
                 @unless ($normal)
-                    <div class="hero__item set-bg" data-setbg="{{ asset('img/hero/banner.jpg').'?v=2' }}">
+                    <div class="hero__item set-bg" data-setbg="{{ asset('img/hero/banner.jpg').'?v=3' }}">
                         <div class="hero__text">
                             <span>ALAT TULIS KANTOR</span>
                             <h2>Kebutuhan Kantor <br />&amp; Sekolah Lengkap</h2>

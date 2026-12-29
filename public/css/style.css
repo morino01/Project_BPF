@@ -728,10 +728,17 @@ ol {
 }
 
 .hero__item {
-	height: 431px;
+	min-height: 431px;
 	display: flex;
 	align-items: center;
-	padding-left: 75px;
+	padding: 30px 5%;
+	background-position: left center;
+	container-type: inline-size;
+	background-color: #ffebd3;
+}
+
+.hero__text {
+	width: 54%;
 }
 
 .hero__text span {
@@ -739,13 +746,13 @@ ol {
 	text-transform: uppercase;
 	font-weight: 700;
 	letter-spacing: 4px;
-	color: #7fad39;
+	color: #466020;
 }
 
 .hero__text h2 {
-	font-size: 46px;
+	font-size: clamp(26px, 5.1cqw, 42px);
 	color: #252525;
-	line-height: 52px;
+	line-height: 1.15;
 	font-weight: 700;
 	margin: 10px 0;
 }
@@ -759,7 +766,7 @@ ol {
 -----------------------*/
 
 .categories__item {
-	height: 270px;
+	aspect-ratio: 1;
 	position: relative;
 }
 
@@ -859,7 +866,7 @@ ol {
 }
 
 .featured__item__pic {
-	height: 270px;
+	aspect-ratio: 1;
 	position: relative;
 	overflow: hidden;
 	background-position: center center;
@@ -1040,6 +1047,7 @@ ol {
 -----------------------*/
 
 .breadcrumb-section {
+	background-position: center;
 	display: flex;
 	align-items: center;
 	padding: 45px 0 40px;
@@ -1282,7 +1290,7 @@ ol {
 }
 
 .product__discount__item__pic {
-	height: 270px;
+	aspect-ratio: 1;
 	position: relative;
 	overflow: hidden;
 }
@@ -1536,7 +1544,7 @@ ol {
 }
 
 .product__item__pic {
-	height: 270px;
+	aspect-ratio: 1;
 	position: relative;
 	overflow: hidden;
 }
@@ -3480,3 +3488,48 @@ button.primary-btn:disabled { background: #b2b2b2; cursor: not-allowed; }
 .shoping__cart__item img { width: 100px; height: 100px; object-fit: cover; }
 .shoping__cart__item h5 a { color: inherit; }
 .shoping__cart__item__close .icon_close { cursor: pointer; }
+
+/* Foto promosi */
+.banner__pic {
+	width: 100%;
+	display: flex;
+	align-items: center;
+	position: relative;
+	container-type: inline-size;
+	min-height: 165px;
+	aspect-ratio: 2.1;
+}
+
+.banner__pic img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: right;
+}
+
+.banner__copy {
+	position: relative;
+	margin-left: 50%;
+	padding: 10px 2%;
+}
+
+.banner__copy h3 { font-size: clamp(18px, 5.7cqw, 32px); font-weight: 900; }
+.banner__copy p { font-size: clamp(13px, 3.2cqw, 17px); line-height: 1.3; color: #333; margin: 5px 0 14px; }
+.banner__copy .primary-btn { background: #bd2424; padding: 8px 16px; font-size: 12px; }
+.banner__pic:hover .primary-btn, .banner__pic:focus .primary-btn { background: #901b1b; }
+
+@media (max-width: 767px) {
+	.hero__item {
+		min-height: 350px;
+		background-position: 35% center;
+	}
+	.hero__text {
+		width: fit-content;
+		padding: 18px;
+		background: rgba(255, 245, 230, .91);
+	}
+	.hero__text span { letter-spacing: 2px; }
+	.hero__text p { margin-bottom: 18px; }
+}
